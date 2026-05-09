@@ -1,0 +1,66 @@
+<!-- pages/admin/tables/tables.wxml -->
+<view class="container">
+  <view class="page-header">
+    <text class="header-title">桌位管理</text>
+    <text class="header-sub">共 {{tables.length}} 张桌子</text>
+  </view>
+
+  <view class="tip-card card">
+    <text class="tip-text">生成二维码后，顾客扫码即可直接跳转到点餐页面，并自动识别桌号</text>
+  </view>
+
+  <view class="table-list">
+    <view
+      wx:for="{{tables}}"
+      wx:key="_id"
+      class="table-item card"
+    >
+      <view class="table-info">
+        <view class="table-icon">{{item.tableId}}</view>
+        <view class="table-detail">
+          <text class="table-name">{{item.name || item.tableId + ' 桌'}}</text>
+          <text class="table-meta">桌号：{{item.tableId}}</text>
+        </view>
+      </view>
+      <view class="table-actions">
+        <view class="qr-btn" bindtap="generateQR" data-table="{{item}}">生成二维码</view>
+        <view class="del-btn" bindtap="deleteTable" data-id="{{item._id}}" data-name="{{item.tableId}}">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="add-btn-wrap">
+    <view class="add-btn" bindtap="showAddForm">+ 添加桌位</view>
+  </view>
+
+  <!-- 添加桌位弹窗 -->
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm"></view>
+  <view class="modal-panel" wx:if="{{showForm}}">
+    <view class="modal-title">添加桌位</view>
+    <view class="form-item">
+      <text class="form-label">桌号（英文+数字，如 A01）</text>
+      <input class="form-input" placeholder="如：A01、B02" value="{{form.tableId}}" bindinput="onInput" data-field="tableId"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">桌位名称（可选）</text>
+      <input class="form-input" placeholder="如：靠窗大桌" value="{{form.name}}" bindinput="onInput" data-field="name"/>
+    </view>
+    <view class="modal-btns">
+      <view class="btn-cancel" bindtap="hideForm">取消</view>
+      <view class="btn-save" bindtap="saveTable">保存</view>
+    </view>
+  </view>
+
+  <!-- 二维码展示弹窗 -->
+  <view class="modal-mask" wx:if="{{showQR}}" bindtap="hideQR"></view>
+  <view class="modal-panel qr-panel" wx:if="{{showQR}}">
+    <view class="modal-title">{{currentTable.tableId}} 桌 二维码</view>
+    <view class="qr-box">
+      <image class="qr-img" src="{{qrCodeImg}}" mode="aspectFit" show-menu-by-longpress/>
+    </view>
+    <text class="qr-save-tip">长按图片保存到相册，打印后贴于桌面</text>
+    <view class="modal-btns">
+      <view class="btn-save" style="flex:1" bindtap="hideQR">关闭</view>
+    </view>
+  </view>
+</view>

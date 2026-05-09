@@ -1,0 +1,68 @@
+<!-- pages/menu/menu.wxml -->
+<view class="container">
+  <!-- 顶部店铺信息 -->
+  <view class="shop-header">
+    <view class="shop-info">
+      <text class="shop-name">{{shopName}}</text>
+      <text class="table-label">桌号：{{tableId || '未知'}}</text>
+    </view>
+  </view>
+
+  <!-- 分类导航 -->
+  <scroll-view class="cat-nav" scroll-x enable-flex>
+    <view
+      wx:for="{{categories}}"
+      wx:key="*this"
+      class="cat-item {{currentCat === item ? 'active' : ''}}"
+      bindtap="switchCat"
+      data-cat="{{item}}"
+    >{{item}}</view>
+  </scroll-view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <view wx:if="{{loading}}" class="empty">
+      <text>加载中...</text>
+    </view>
+    <view wx:elif="{{filteredDishes.length === 0}}" class="empty">
+      <text>暂无菜品</text>
+    </view>
+    <view
+      wx:else
+      wx:for="{{filteredDishes}}"
+      wx:key="_id"
+      class="dish-item card"
+    >
+      <image class="dish-img" src="{{item.imageUrl || '/images/default-dish.png'}}" mode="aspectFill"/>
+      <view class="dish-info">
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-desc">{{item.description}}</text>
+        <view class="dish-bottom">
+          <text class="price">{{item.price}}</text>
+          <view class="qty-ctrl">
+            <view
+              wx:if="{{cartMap[item._id] > 0}}"
+              class="qty-minus"
+              bindtap="decrease"
+              data-id="{{item._id}}"
+            >-</view>
+            <text wx:if="{{cartMap[item._id] > 0}}" class="qty-num">{{cartMap[item._id]}}</text>
+            <view class="qty-add" bindtap="increase" data-dish="{{item}}">+</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部购物车栏 -->
+  <view class="cart-bar" wx:if="{{totalCount > 0}}">
+    <view class="cart-icon-wrap" bindtap="goCart">
+      <view class="cart-icon">
+        <image src="/images/cart-icon.png" mode="aspectFit" style="width:40rpx;height:40rpx"/>
+      </view>
+      <view class="cart-badge">{{totalCount}}</view>
+    </view>
+    <text class="cart-total">¥{{totalPrice}}</text>
+    <view class="cart-btn btn-primary" bindtap="goCart">去结算</view>
+  </view>
+</view>

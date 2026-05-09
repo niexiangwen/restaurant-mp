@@ -1,0 +1,72 @@
+<!-- pages/admin/menu/menu.wxml -->
+<view class="container">
+  <view class="page-header">
+    <text class="header-title">菜品管理</text>
+    <text class="header-sub">共 {{dishes.length}} 道菜</text>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="dish-list">
+    <view
+      wx:for="{{dishes}}"
+      wx:key="_id"
+      class="dish-item card"
+    >
+      <image class="dish-img" src="{{item.imageUrl || '/images/default-dish.png'}}" mode="aspectFill"/>
+      <view class="dish-info">
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-meta">¥{{item.price}} · {{item.category}}</text>
+      </view>
+      <view class="dish-actions">
+        <switch
+          class="avail-switch"
+          checked="{{item.available}}"
+          color="#f97316"
+          bindchange="toggleAvailable"
+          data-id="{{item._id}}"
+          data-available="{{item.available}}"
+        />
+        <text class="edit-btn" bindtap="editDish" data-dish="{{item}}">编辑</text>
+        <text class="del-btn" bindtap="deleteDish" data-id="{{item._id}}" data-name="{{item.name}}">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn-wrap">
+    <view class="add-btn" bindtap="showAddForm">+ 添加新菜品</view>
+  </view>
+
+  <!-- 添加/编辑弹窗 -->
+  <view class="modal-mask" wx:if="{{showForm}}" bindtap="hideForm"></view>
+  <view class="modal-panel" wx:if="{{showForm}}">
+    <view class="modal-title">{{editingId ? '编辑菜品' : '添加菜品'}}</view>
+    <view class="form-item">
+      <text class="form-label">菜品名称</text>
+      <input class="form-input" placeholder="请输入菜品名称" value="{{form.name}}" bindinput="onInput" data-field="name"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">价格（元）</text>
+      <input class="form-input" placeholder="如：38" type="digit" value="{{form.price}}" bindinput="onInput" data-field="price"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">分类</text>
+      <input class="form-input" placeholder="如：小炒、汤品、饮料" value="{{form.category}}" bindinput="onInput" data-field="category"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">描述</text>
+      <input class="form-input" placeholder="简短描述（可选）" value="{{form.description}}" bindinput="onInput" data-field="description"/>
+    </view>
+    <view class="form-item">
+      <text class="form-label">菜品图片</text>
+      <view class="upload-area" bindtap="uploadImage">
+        <image wx:if="{{form.imageUrl}}" class="preview-img" src="{{form.imageUrl}}" mode="aspectFill"/>
+        <text wx:else class="upload-tip">点击上传图片</text>
+      </view>
+    </view>
+    <view class="modal-btns">
+      <view class="btn-cancel" bindtap="hideForm">取消</view>
+      <view class="btn-save" bindtap="saveDish">保存</view>
+    </view>
+  </view>
+</view>

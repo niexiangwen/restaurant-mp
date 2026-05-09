@@ -1,0 +1,83 @@
+/* pages/admin/stats/stats.wxss */
+.page-header {
+  background: #222;
+  padding: 30rpx;
+  color: #fff;
+}
+.header-title { display: block; font-size: 34rpx; font-weight: 500; }
+.header-sub { font-size: 24rpx; opacity: .6; margin-top: 6rpx; display: block; }
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16rpx;
+  padding: 20rpx 24rpx 0;
+}
+.metric-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+.metric-label { display: block; font-size: 24rpx; color: #aaa; margin-bottom: 10rpx; }
+.metric-value { font-size: 52rpx; font-weight: 500; color: #333; }
+.metric-value.orange { color: #f97316; }
+.metric-value.green { color: #22c55e; }
+.metric-unit { font-size: 24rpx; color: #aaa; margin-left: 6rpx; }
+
+.section-card { margin: 20rpx 24rpx; border-radius: 16rpx; background: #fff; }
+.section-header { padding: 20rpx 24rpx 10rpx; border-bottom: 1rpx solid #f5f5f5; }
+.section-title { font-size: 28rpx; font-weight: 500; }
+.empty-inner { padding: 40rpx; text-align: center; font-size: 26rpx; color: #ccc; }
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #f9f9f9;
+}
+.rank-item:last-child { border-bottom: none; }
+.rank-num {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #888;
+  font-size: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rank-num.top { background: #f97316; color: #fff; }
+.rank-name { flex: 1; font-size: 28rpx; color: #333; }
+.rank-count { font-size: 24rpx; color: #aaa; min-width: 60rpx; text-align: right; }
+.rank-amount { font-size: 24rpx; color: #f97316; min-width: 100rpx; text-align: right; }
+
+.admin-nav { margin: 20rpx 24rpx; border-radius: 16rpx; background: #fff; overflow: hidden; }
+.nav-title { padding: 20rpx 24rpx 10rpx; font-size: 28rpx; font-weight: 500; border-bottom: 1rpx solid #f5f5f5; }
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30rpx 0;
+  border-right: 1rpx solid #f5f5f5;
+  font-size: 24rpx;
+  color: #555;
+  gap: 12rpx;
+}
+.nav-item:last-child { border-right: none; }
+.nav-icon {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: #fef3e2;
+}
+.orders-icon { background: #fee2e2; }
+.menu-icon { background: #dcfce7; }
+.tables-icon { background: #e0f2fe; }

@@ -1,0 +1,71 @@
+<!-- pages/admin/stats/stats.wxml -->
+<view class="container">
+  <view class="page-header">
+    <text class="header-title">数据统计</text>
+    <text class="header-sub">{{today}} 营业数据</text>
+  </view>
+
+  <!-- 核心数据 -->
+  <view class="metric-grid">
+    <view class="metric-card">
+      <text class="metric-label">今日订单</text>
+      <text class="metric-value">{{todayCount}}</text>
+      <text class="metric-unit">单</text>
+    </view>
+    <view class="metric-card">
+      <text class="metric-label">今日营业额</text>
+      <text class="metric-value orange">{{todayAmount}}</text>
+      <text class="metric-unit">元</text>
+    </view>
+    <view class="metric-card">
+      <text class="metric-label">已完成</text>
+      <text class="metric-value green">{{doneCount}}</text>
+      <text class="metric-unit">单</text>
+    </view>
+    <view class="metric-card">
+      <text class="metric-label">客单价</text>
+      <text class="metric-value">{{avgPrice}}</text>
+      <text class="metric-unit">元</text>
+    </view>
+  </view>
+
+  <!-- 热门菜品 -->
+  <view class="section-card card">
+    <view class="section-header">
+      <text class="section-title">今日热门菜品</text>
+    </view>
+    <view wx:if="{{topDishes.length === 0}}" class="empty-inner">
+      <text>暂无数据</text>
+    </view>
+    <view
+      wx:else
+      wx:for="{{topDishes}}"
+      wx:key="name"
+      class="rank-item"
+    >
+      <view class="rank-num {{index < 3 ? 'top' : ''}}">{{index + 1}}</view>
+      <text class="rank-name">{{item.name}}</text>
+      <text class="rank-count">×{{item.count}}</text>
+      <text class="rank-amount">¥{{item.amount}}</text>
+    </view>
+  </view>
+
+  <!-- 管理入口 -->
+  <view class="admin-nav card">
+    <view class="nav-title">管理功能</view>
+    <view class="nav-grid">
+      <view class="nav-item" bindtap="goOrders">
+        <view class="nav-icon orders-icon"></view>
+        <text>实时订单</text>
+      </view>
+      <view class="nav-item" bindtap="goMenu">
+        <view class="nav-icon menu-icon"></view>
+        <text>菜品管理</text>
+      </view>
+      <view class="nav-item" bindtap="goTables">
+        <view class="nav-icon tables-icon"></view>
+        <text>桌位管理</text>
+      </view>
+    </view>
+  </view>
+</view>

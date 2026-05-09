@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/menu/menu",
+    "pages/cart/cart",
+    "pages/pay/pay",
+    "pages/order/order",
+    "pages/admin/orders/orders",
+    "pages/admin/menu/menu",
+    "pages/admin/tables/tables",
+    "pages/admin/stats/stats"
+  ],
+  "tabBar": {
+    "color": "#888",
+    "selectedColor": "#f97316",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/menu/menu",
+        "text": "点餐",
+        "iconPath": "images/tab-menu.png",
+        "selectedIconPath": "images/tab-menu-active.png"
+      },
+      {
+        "pagePath": "pages/order/order",
+        "text": "我的订单",
+        "iconPath": "images/tab-order.png",
+        "selectedIconPath": "images/tab-order-active.png"
+      }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#f97316",
+    "navigationBarTitleText": "扫码点餐",
+    "navigationBarTextStyle": "white"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

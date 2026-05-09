@@ -1,0 +1,97 @@
+/* pages/pay/pay.wxss */
+.container { padding: 0 0 40rpx; }
+
+.pay-header {
+  background: #222;
+  color: #fff;
+  padding: 40rpx 30rpx 36rpx;
+  text-align: center;
+}
+.pay-tip { display: block; font-size: 26rpx; opacity: .8; margin-bottom: 16rpx; }
+.pay-amount { display: block; font-size: 72rpx; font-weight: 500; color: #f97316; }
+.pay-table { display: block; font-size: 24rpx; opacity: .6; margin-top: 12rpx; }
+
+.qr-section {
+  margin: 24rpx 30rpx;
+  padding: 40rpx;
+  text-align: center;
+}
+.qr-image {
+  width: 340rpx;
+  height: 340rpx;
+  border-radius: 16rpx;
+}
+.qr-tip {
+  display: block;
+  font-size: 24rpx;
+  color: #aaa;
+  margin-top: 20rpx;
+}
+
+.steps {
+  margin: 0 30rpx 24rpx;
+  padding: 24rpx 30rpx;
+}
+.step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+.step-item:last-child { margin-bottom: 0; }
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 50%;
+  background: #f97316;
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-text { font-size: 28rpx; color: #555; line-height: 1.5; padding-top: 8rpx; }
+.step-price { color: #f97316; font-weight: 500; }
+
+.status-card {
+  margin: 0 30rpx 24rpx;
+  padding: 24rpx 30rpx;
+}
+.status-label { font-size: 26rpx; color: #888; display: block; margin-bottom: 16rpx; }
+.status-row { display: flex; align-items: center; gap: 16rpx; }
+.status-dot {
+  width: 18rpx;
+  height: 18rpx;
+  border-radius: 50%;
+}
+.dot-warning { background: #f59e0b; }
+.dot-success { background: #22c55e; }
+.dot-danger  { background: #ef4444; }
+.dot-info    { background: #3b82f6; }
+.status-text { font-size: 30rpx; font-weight: 500; color: #333; }
+
+.bottom-btns {
+  padding: 0 30rpx;
+  display: flex;
+  gap: 20rpx;
+}
+.btn-outline {
+  flex: 1;
+  padding: 22rpx;
+  text-align: center;
+  border: 2rpx solid #f97316;
+  color: #f97316;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+}
+.btn-back {
+  flex: 1;
+  padding: 22rpx;
+  text-align: center;
+  background: #f97316;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+}

@@ -1,0 +1,117 @@
+/* pages/admin/orders/orders.wxss */
+.page-header {
+  background: #222;
+  padding: 30rpx;
+  color: #fff;
+}
+.header-title { display: block; font-size: 34rpx; font-weight: 500; }
+.header-sub { font-size: 24rpx; opacity: .6; margin-top: 6rpx; display: block; }
+
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 26rpx;
+  color: #888;
+  border-bottom: 4rpx solid transparent;
+}
+.tab-item.active {
+  color: #f97316;
+  border-bottom-color: #f97316;
+  font-weight: 500;
+}
+
+.order-card {
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  overflow: hidden;
+}
+.order-head {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+  background: #f9f9f9;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.table-tag {
+  background: #f97316;
+  color: #fff;
+  padding: 4rpx 16rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  font-weight: 500;
+}
+.order-no { font-size: 22rpx; color: #bbb; flex: 1; }
+.order-time { font-size: 22rpx; color: #bbb; }
+
+.order-items { padding: 16rpx 24rpx; }
+.dish-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #555;
+  margin-bottom: 10rpx;
+}
+.dish-price { color: #aaa; }
+
+.remark {
+  padding: 0 24rpx 16rpx;
+  font-size: 24rpx;
+  color: #f59e0b;
+  background: #fffbeb;
+}
+
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+.total { font-size: 26rpx; color: #888; }
+.total-num { color: #f97316; font-size: 32rpx; font-weight: 500; }
+
+.actions { display: flex; gap: 16rpx; }
+.btn-confirm {
+  padding: 12rpx 30rpx;
+  background: #f97316;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+  line-height: 1.5;
+}
+.btn-reject {
+  padding: 12rpx 30rpx;
+  background: transparent;
+  color: #888;
+  border: 1rpx solid #ddd;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+.btn-done {
+  padding: 12rpx 40rpx;
+  background: #22c55e;
+  color: #fff;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  border: none;
+  line-height: 1.5;
+}
+
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  font-size: 28rpx;
+  color: #bbb;
+}

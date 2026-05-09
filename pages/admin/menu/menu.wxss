@@ -1,0 +1,122 @@
+/* pages/admin/menu/menu.wxss */
+.page-header {
+  background: #222;
+  padding: 30rpx;
+  color: #fff;
+}
+.header-title { display: block; font-size: 34rpx; font-weight: 500; }
+.header-sub { font-size: 24rpx; opacity: .6; margin-top: 6rpx; display: block; }
+
+.dish-list { padding: 16rpx 0 180rpx; }
+.dish-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 20rpx 24rpx;
+  margin: 16rpx 24rpx;
+  border-radius: 16rpx;
+  background: #fff;
+}
+.dish-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 10rpx;
+  background: #fef3e2;
+  flex-shrink: 0;
+}
+.dish-info { flex: 1; }
+.dish-name { font-size: 30rpx; font-weight: 500; display: block; }
+.dish-meta { font-size: 24rpx; color: #aaa; margin-top: 6rpx; display: block; }
+.dish-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10rpx;
+}
+.edit-btn { font-size: 24rpx; color: #3b82f6; padding: 4rpx 0; }
+.del-btn { font-size: 24rpx; color: #ef4444; padding: 4rpx 0; }
+
+.add-btn-wrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1rpx solid #f0f0f0;
+}
+.add-btn {
+  background: transparent;
+  border: 2rpx dashed #f97316;
+  color: #f97316;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  text-align: center;
+  font-size: 28rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 100;
+}
+.modal-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 30rpx 30rpx calc(30rpx + env(safe-area-inset-bottom));
+  z-index: 101;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+.modal-title { font-size: 32rpx; font-weight: 500; margin-bottom: 30rpx; }
+.form-item { margin-bottom: 24rpx; }
+.form-label { font-size: 26rpx; color: #888; display: block; margin-bottom: 10rpx; }
+.form-input {
+  width: 100%;
+  padding: 18rpx 20rpx;
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+.upload-area {
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed #e0e0e0;
+  border-radius: 12rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.upload-tip { font-size: 24rpx; color: #bbb; text-align: center; }
+.preview-img { width: 160rpx; height: 160rpx; border-radius: 12rpx; }
+.modal-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+.btn-cancel {
+  flex: 1;
+  padding: 22rpx;
+  text-align: center;
+  border: 1rpx solid #ddd;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+  color: #888;
+}
+.btn-save {
+  flex: 2;
+  padding: 22rpx;
+  text-align: center;
+  background: #f97316;
+  color: #fff;
+  border-radius: 48rpx;
+  font-size: 28rpx;
+}

@@ -1,0 +1,62 @@
+/* pages/order/order.wxss */
+.page-header {
+  background: #f97316;
+  padding: 30rpx;
+  color: #fff;
+}
+.header-title { display: block; font-size: 34rpx; font-weight: 500; }
+.header-sub { font-size: 24rpx; opacity: .8; margin-top: 6rpx; display: block; }
+
+.order-card {
+  margin: 20rpx 24rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  background: #fff;
+}
+.order-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+.order-no { font-size: 24rpx; color: #aaa; }
+
+.order-items { padding: 16rpx 24rpx; }
+.order-dish {
+  display: flex;
+  justify-content: space-between;
+  font-size: 28rpx;
+  margin-bottom: 12rpx;
+}
+.dish-nm { color: #333; }
+.dish-sub { color: #aaa; }
+
+.order-remark {
+  padding: 0 24rpx 16rpx;
+  font-size: 24rpx;
+  color: #aaa;
+}
+
+.order-foot {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 24rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+.order-time { font-size: 24rpx; color: #bbb; }
+.order-total { font-size: 28rpx; color: #f97316; font-weight: 500; }
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+  color: #aaa;
+  font-size: 28rpx;
+}
+.btn-primary {
+  background: #f97316;
+  color: #fff;
+  border: none;
+}

@@ -1,0 +1,61 @@
+<!-- pages/admin/orders/orders.wxml -->
+<view class="container">
+  <view class="page-header">
+    <text class="header-title">实时订单</text>
+    <text class="header-sub">今日共 {{todayCount}} 单 · ¥{{todayAmount}}</text>
+  </view>
+
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab-item {{activeTab === item.key ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-key="{{item.key}}"
+    >{{item.label}} {{item.count > 0 ? item.count : ''}}</view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view wx:if="{{filteredOrders.length === 0}}" class="empty">
+    <text>暂无订单</text>
+  </view>
+
+  <view
+    wx:else
+    wx:for="{{filteredOrders}}"
+    wx:key="_id"
+    class="order-card card"
+  >
+    <view class="order-head">
+      <view class="table-tag">{{item.tableId}} 桌</view>
+      <text class="order-no">{{item.orderNo}}</text>
+      <text class="order-time">{{item.createTimeStr}}</text>
+    </view>
+    <view class="order-items">
+      <view
+        wx:for="{{item.items}}"
+        wx:for-item="dish"
+        wx:key="dishId"
+        class="dish-row"
+      >
+        <text>{{dish.name}} ×{{dish.count}}</text>
+        <text class="dish-price">¥{{dish.subtotal}}</text>
+      </view>
+    </view>
+    <view wx:if="{{item.remark}}" class="remark">备注：{{item.remark}}</view>
+    <view class="order-foot">
+      <text class="total">合计 <text class="total-num">¥{{item.totalPrice}}</text></text>
+      <view class="actions" wx:if="{{item.status === 'pending'}}">
+        <button class="btn-reject" bindtap="rejectOrder" data-id="{{item._id}}">拒绝</button>
+        <button class="btn-confirm" bindtap="confirmOrder" data-id="{{item._id}}">确认接单</button>
+      </view>
+      <view class="actions" wx:elif="{{item.status === 'confirmed'}}">
+        <button class="btn-done" bindtap="doneOrder" data-id="{{item._id}}">标记完成</button>
+      </view>
+      <view wx:else>
+        <text class="badge {{statusBadge[item.status]}}">{{statusText[item.status]}}</text>
+      </view>
+    </view>
+  </view>
+</view>
